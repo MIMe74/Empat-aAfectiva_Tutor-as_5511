@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empatía afectiva · Actividad interactiva</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1e2433;--mut:#5d6580;--line:#dfe2ee;--ac:#5b3f8c;--ac2:#ece6f7;--ok:#17706e;--okbg:#e3f3f2;--no:#a4381f;--nobg:#fbeae5;--wr:#8a5a00;--wrbg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161f;--card:#1d2030;--ink:#eceef6;--mut:#a3aac4;--line:#323650;--ac:#b9a1ee;--ac2:#2b2644;--ok:#6fd1cd;--okbg:#17302f;--no:#ff9c82;--nobg:#3a211b;--wr:#f2c46d;--wrbg:#3a2f14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Charter,"Iowan Old Style",Georgia,serif}
+h1,h2,h3,button,nav,label,.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .2em}
+h2{font-size:1.4rem;margin:1.6em 0 .4em}h3{font-size:1.08rem;margin:1.3em 0 .3em;color:var(--ac)}
+p{margin:.6em 0}.mut{color:var(--mut);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero svg{flex:0 0 130px}
+input[type=text]{width:100%;padding:12px;font-size:1rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+button{font-size:1rem;padding:11px 20px;border-radius:10px;border:0;background:var(--ac);color:var(--bg);cursor:pointer;font-weight:600}
+button.sec{background:var(--ac2);color:var(--ac)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{background:transparent;color:var(--mut);padding:8px 14px}
+nav button[aria-selected=true]{background:var(--ac2);color:var(--ac)}
+.pane{display:none}.pane.on{display:block}
+.def{border-left:4px solid var(--ac);padding:4px 16px;background:var(--ac2);border-radius:0 10px 10px 0;margin:14px 0}
+table{width:100%;border-collapse:collapse;font:.93rem/1.45 system-ui,sans-serif;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--ac2)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font:600 1rem system-ui,sans-serif}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:var(--card)}
+.q label{display:block;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;font-family:system-ui,sans-serif;font-size:.97rem;line-height:1.45}
+.q label:has(input:checked){border-color:var(--ac);background:var(--ac2)}
+.q input{margin-right:8px}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;font:.95rem/1.5 system-ui,sans-serif}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--nobg);color:var(--no)}
+.fb b{display:block;margin-bottom:3px}
+.score{font:700 3rem/1 system-ui,sans-serif;color:var(--ac)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--ac)}
+.ref{padding-left:2em;text-indent:-2em;font-size:.93rem;line-height:1.5;margin:.7em 0}
+.err{color:var(--no);font:.92rem system-ui,sans-serif;min-height:1.3em}
+</style>
+</head>
+<body>
+<main>
+
+<section id="inicio">
+  <div class="hero">
+    <svg viewBox="0 0 130 90" aria-hidden="true"><circle cx="46" cy="45" r="34" fill="none" stroke="var(--ac)" stroke-width="3"/><circle cx="84" cy="45" r="34" fill="none" stroke="var(--ok)" stroke-width="3"/><path d="M65 21a34 34 0 0 1 0 48a34 34 0 0 1 0-48z" fill="var(--ac2)"/></svg>
+    <div><h1>Empatía afectiva</h1><p class="mut">Actividad interactiva para nivel superior: teoría con fundamentos bibliográficos, ejemplos y una evaluación con retroalimentación.</p></div>
+  </div>
+  <div class="card">
+    <label for="nombre" class="ui"><b>Nombre completo</b> (apellidos y nombre(s))</label>
+    <input type="text" id="nombre" autocomplete="name" placeholder="Ej. Pérez García Ana María">
+    <p class="err" id="err"></p>
+    <button id="go">Comenzar actividad</button>
+  </div>
+</section>
+
+<section id="app" hidden>
+<p class="mut ui" id="hola"></p>
+<nav role="tablist" aria-label="Secciones">
+  <button role="tab" data-p="teo" aria-selected="true">Teoría</button>
+  <button role="tab" data-p="eje" aria-selected="false">Ejemplos</button>
+  <button role="tab" data-p="eva" aria-selected="false">Evaluación</button>
+  <button role="tab" data-p="ref" aria-selected="false">Referencias</button>
+</nav>
+
+<div class="pane on" id="teo">
+<h2>1. ¿Qué es la empatía?</h2>
+<p>La empatía no es una sola habilidad. La investigación la describe como un fenómeno con al menos dos grandes procesos: uno <b>afectivo</b> (sentir algo en sintonía con el otro) y uno <b>cognitivo</b> (entender lo que el otro piensa o siente) (Davis, 1983; Cuff et al., 2016; Shamay-Tsoory et al., 2009).</p>
+<div class="def"><p><b>Empatía afectiva:</b> respuesta emocional que surge al observar o imaginar el estado emocional de otra persona y que se parece a lo que ella siente. Es “sentir con” el otro, sin perder de vista que la emoción le pertenece a él o ella (Decety y Jackson, 2004; Cuff et al., 2016).</p></div>
+
+<h2>2. Cómo se produce: los mecanismos</h2>
+<p>Hoffman (2000) propone varias vías por las que una persona puede “resonar” con la emoción de otra. Las más básicas son automáticas:</p>
+<table><tr><th>Mecanismo</th><th>Qué ocurre</th></tr>
+<tr><td>Llanto reactivo y mimetismo</td><td>Imitamos sin darnos cuenta gestos, voz o postura del otro y eso modifica nuestro propio estado emocional (Hatfield et al., 1993).</td></tr>
+<tr><td>Condicionamiento y asociación directa</td><td>Una señal (un grito, un rostro) nos recuerda una experiencia propia y revive la emoción.</td></tr>
+<tr><td>Asociación mediada por el lenguaje</td><td>Al leer o escuchar el relato de alguien, evocamos su situación y sentimos algo.</td></tr>
+<tr><td>Toma de perspectiva</td><td>Nos imaginamos en su lugar. Es el mecanismo más voluntario y se acerca al lado cognitivo.</td></tr></table>
+<p>Al <b>contagio emocional</b> (adquirir la emoción de otro de forma automática) se le considera la base de la empatía afectiva, aunque por sí solo no es suficiente: en la empatía hay conciencia de que la emoción viene del otro (Hatfield et al., 1993; Preston y de Waal, 2002).</p>
+
+<h2>3. Bases en el cerebro</h2>
+<p>Singer y Lamm (2009) revisaron estudios de neuroimagen y encontraron que, cuando vemos sufrir a alguien, se activan regiones que también participan cuando sentimos dolor propio, sobre todo la <b>ínsula anterior</b> y la <b>corteza cingulada anterior</b>. No se activan todas las zonas del dolor físico, sino las ligadas a su componente afectivo. Zaki y Ochsner (2012) añaden que estas respuestas compartidas se combinan con redes que ayudan a inferir los pensamientos del otro.</p>
+
+<h2>4. Componentes de la empatía</h2>
+<p>Decety y Jackson (2004) describen un modelo con tres piezas que interactúan:</p>
+<ul><li><b>Resonancia afectiva:</b> compartir la emoción (el núcleo de la empatía afectiva).</li>
+<li><b>Regulación emocional:</b> controlar la intensidad de lo que sentimos para no ser desbordados.</li>
+<li><b>Distinción yo-otro:</b> saber que la emoción es del otro. Sin ella, la empatía se vuelve simple contagio.</li></ul>
+
+<h2>5. No confundir: términos cercanos</h2>
+<table><tr><th>Término</th><th>Idea central</th><th>Fuente</th></tr>
+<tr><td>Empatía afectiva</td><td>Compartir la emoción del otro, distinguiéndola de la propia.</td><td>Decety y Jackson (2004)</td></tr>
+<tr><td>Empatía cognitiva</td><td>Comprender lo que el otro piensa o siente, sin necesariamente sentirlo.</td><td>Shamay-Tsoory et al. (2009)</td></tr>
+<tr><td>Preocupación empática (simpatía)</td><td>Sentir interés y deseo de ayudar a quien sufre; orientada al otro.</td><td>Batson (2011); Eisenberg y Strayer (1987)</td></tr>
+<tr><td>Angustia personal</td><td>Malestar propio al ver sufrir a otro, orientado a aliviarse uno mismo (por ejemplo, alejándose).</td><td>Batson (2011); Eisenberg y Strayer (1987)</td></tr>
+<tr><td>Contagio emocional</td><td>Contagiarse de la emoción de forma automática, sin distinguir su origen.</td><td>Hatfield et al. (1993)</td></tr></table>
+<h3>Idea clave</h3>
+<p>Sentir mucho no equivale a ayudar mejor. Cuando la resonancia es excesiva y no se regula, tiende a convertirse en angustia personal; cuando se regula, favorece la preocupación empática y la conducta de ayuda (Eisenberg y Strayer, 1987; Batson, 2011). Además, ser empático no implica estar de acuerdo con el otro: se trata de reconocer y compartir su emoción, no de validar su opinión o conducta.</p>
+</div>
+
+<div class="pane" id="eje">
+<h2>Ejemplos analizados</h2>
+<p class="mut">Abre cada caso, piensa tu análisis y compáralo con el desarrollo.</p>
+<details><summary>Caso 1. El equipo de proyecto</summary>
+<p>Durante la presentación final, Marcos se bloquea y le tiembla la voz. Lucía, desde la segunda fila, siente un nudo en el estómago y se le acelera el corazón, como si ella estuviera por hablar.</p>
+<p><b>Análisis:</b> hay <b>empatía afectiva</b>. Lucía resuena con la tensión de Marcos (resonancia afectiva) y sabe que la emoción es de él, no suya (distinción yo-otro). Si además se acerca después a preguntarle cómo está, aparece <b>preocupación empática</b> (Batson, 2011).</p></details>
+<details><summary>Caso 2. El taller</summary>
+<p>En el taller, un alumno se lastima la mano. Diego se queda paralizado, siente mareo y sale rápido del lugar para “no ver eso”.</p>
+<p><b>Análisis:</b> es <b>angustia personal</b>. Hubo resonancia, pero sin regulación y con la meta de aliviar su propio malestar. La reacción de huida no ayuda al compañero (Eisenberg y Strayer, 1987). Con regulación (respirar, enfocarse en la acción de apoyo), la misma resonancia podría orientarse a ayudar.</p></details>
+<details><summary>Caso 3. Dos maneras de entender a un cliente</summary>
+<p>Una ingeniera recibe a un cliente molesto por un retraso. Sofía “se contagia” de su enojo y responde a la defensiva. Paula razona: “Está frustrado porque su producción depende de esta pieza”, pero no siente nada particular.</p>
+<p><b>Análisis:</b> Sofía muestra <b>contagio emocional</b> sin regulación ni distinción yo-otro. Paula muestra <b>empatía cognitiva</b>. Una respuesta más completa combinaría ambas: reconocer la frustración del cliente (afectiva), comprender sus razones (cognitiva) y regularse para actuar con calma (Decety y Jackson, 2004).</p></details>
+<details><summary>Caso 4. Empatía sin acuerdo</summary>
+<p>Un compañero está muy enojado porque cree que lo evaluaron injustamente, aunque la rúbrica fue clara. Valeria percibe su enojo y le dice: “Veo que te sientes muy molesto y eso es duro. Revisemos juntos la rúbrica”.</p>
+<p><b>Análisis:</b> Valeria expresa <b>empatía afectiva</b> sin darle la razón. Reconocer una emoción no es aprobar una postura.</p></details>
+</div>
+
+<div class="pane" id="eva">
+<h2>Evaluación</h2>
+<p>Responde las 8 preguntas. Al terminar recibirás tu calificación y retroalimentación por pregunta y por tema. Puedes repetirla para mejorar.</p>
+<div id="qs"></div>
+<p class="err" id="err2"></p>
+<button id="calif">Calificar mi evaluación</button>
+<div id="res"></div>
+</div>
+
+<div class="pane" id="ref">
+<h2>Referencias (APA)</h2>
+<p class="ref">Batson, C. D. (2011). <i>Altruism in humans</i>. Oxford University Press.</p>
+<p class="ref">Cuff, B. M. P., Brown, S. J., Taylor, L., y Howat, D. J. (2016). Empathy: A review of the concept. <i>Emotion Review, 8</i>(2), 144–153. https://doi.org/10.1177/1754073914558466</p>
+<p class="ref">Davis, M. H. (1983). Measuring individual differences in empathy: Evidence for a multidimensional approach. <i>Journal of Personality and Social Psychology, 44</i>(1), 113–126.</p>
+<p class="ref">Decety, J., y Jackson, P. L. (2004). The functional architecture of human empathy. <i>Behavioral and Cognitive Neuroscience Reviews, 3</i>(2), 71–100.</p>
+<p class="ref">Eisenberg, N., y Strayer, J. (Eds.). (1987). <i>Empathy and its development</i>. Cambridge University Press.</p>
+<p class="ref">Hatfield, E., Cacioppo, J. T., y Rapson, R. L. (1993). Emotional contagion. <i>Current Directions in Psychological Science, 2</i>(3), 96–99.</p>
+<p class="ref">Hoffman, M. L. (2000). <i>Empathy and moral development: Implications for caring and justice</i>. Cambridge University Press.</p>
+<p class="ref">Preston, S. D., y de Waal, F. B. M. (2002). Empathy: Its ultimate and proximate bases. <i>Behavioral and Brain Sciences, 25</i>(1), 1–20.</p>
+<p class="ref">Shamay-Tsoory, S. G., Aharon-Peretz, J., y Perry, D. (2009). Two systems for empathy: A double dissociation between emotional and cognitive empathy in inferior frontal gyrus versus ventromedial prefrontal lesions. <i>Brain, 132</i>(3), 617–627.</p>
+<p class="ref">Singer, T., y Lamm, C. (2009). The social neuroscience of empathy. <i>Annals of the New York Academy of Sciences, 1156</i>(1), 81–96.</p>
+<p class="ref">Zaki, J., y Ochsner, K. N. (2012). The neuroscience of empathy: Progress, pitfalls and promise. <i>Nature Neuroscience, 15</i>(5), 675–680.</p>
+</div>
+</section>
+</main>
+
+<script>
+var Q=[
+{c:"Concepto",s:"teo",t:"¿Cuál describe mejor la empatía afectiva?",o:["Entender racionalmente el punto de vista de otra persona.","Compartir una emoción parecida a la del otro, sabiendo que es suya.","Estar de acuerdo con lo que la otra persona opina.","Sentir lástima por quien tiene un problema."],a:1,e:"La empatía afectiva es una respuesta emocional congruente con la del otro, con conciencia de que su origen es la otra persona (Decety y Jackson, 2004). Entender racionalmente es empatía cognitiva; la lástima y el acuerdo son otra cosa."},
+{c:"Distinciones",s:"teo",t:"Andrés sabe exactamente por qué su amiga está triste y lo explica con claridad, pero no siente tristeza. ¿Qué predomina?",o:["Empatía afectiva","Contagio emocional","Empatía cognitiva","Angustia personal"],a:2,e:"Comprender el estado del otro sin necesariamente sentirlo corresponde a la empatía cognitiva (Shamay-Tsoory et al., 2009)."},
+{c:"Bases científicas",s:"teo",t:"Según Singer y Lamm (2009), ¿qué se observa al ver sufrir a otra persona?",o:["Se activan regiones del dolor propio ligadas a su componente afectivo, como la ínsula anterior.","No se activa ninguna región cerebral relacionada con el dolor.","Solo se activa la corteza motora.","Se activan todas las zonas del dolor físico, incluidas las sensoriales."],a:0,e:"Las regiones compartidas son sobre todo la ínsula anterior y el cingulado anterior, asociadas al aspecto afectivo del dolor, no a su componente sensorial."},
+{c:"Bases científicas",s:"teo",t:"Un bebé empieza a llorar al escuchar llorar a otro. Este ejemplo se relaciona con…",o:["Preocupación empática madura","Contagio emocional o llanto reactivo","Toma de perspectiva voluntaria","Empatía cognitiva"],a:1,e:"Es una respuesta automática, base de la empatía afectiva (Hoffman, 2000; Hatfield et al., 1993). Aún no implica una clara distinción entre el yo y el otro."},
+{c:"Distinciones",s:"teo",t:"Luis ve un accidente, se llena de angustia y se aleja rápido para sentirse mejor. ¿Qué describe su reacción?",o:["Preocupación empática","Empatía cognitiva","Angustia personal","Regulación emocional eficaz"],a:2,e:"La angustia personal se centra en aliviar el propio malestar. En cambio, la preocupación empática se orienta al bienestar del otro (Batson, 2011; Eisenberg y Strayer, 1987)."},
+{c:"Concepto",s:"teo",t:"¿Qué componente evita que la resonancia emocional se convierta en simple contagio?",o:["Solo la intensidad de la emoción","La distinción entre uno mismo y el otro","La imitación de gestos","La memoria de eventos pasados"],a:1,e:"Decety y Jackson (2004) señalan que, además de la regulación emocional, saber que la emoción es del otro mantiene la empatía como tal."},
+{c:"Aplicación",s:"eje",t:"Una compañera de equipo está abrumada por la carga de trabajo. ¿Qué respuesta muestra empatía afectiva y preocupación por ella?",o:["“No es para tanto; a todos nos pasa.”","“Te veo muy agobiada y eso se siente pesado. ¿Cómo te ayudo a repartir las tareas?”","“Mejor no me cuentes, me pones nerviosa.”","“Si estás de acuerdo conmigo, es culpa del profesor.”"],a:1,e:"Reconoce la emoción, se conecta con ella y ofrece apoyo. Minimizar (A) la invalida; evitar (C) es angustia personal; buscar culpables (D) confunde empatía con acuerdo."},
+{c:"Aplicación",s:"teo",t:"“Ser empático significa estar de acuerdo con la otra persona.” Esta afirmación es…",o:["Verdadera: no se puede sentir con alguien con quien no se coincide.","Verdadera solo en contextos laborales.","Falsa: se puede reconocer y compartir una emoción sin aprobar su postura.","Falsa porque la empatía solo es cognitiva."],a:2,e:"La empatía se refiere a la emoción, no a validar opiniones o conductas (ver Caso 4). Puedes reconocer el enojo de alguien sin darle la razón."}
+];
+var $=function(i){return document.getElementById(i)},nombre="";
+function show(p){document.querySelectorAll(".pane").forEach(function(x){x.classList.toggle("on",x.id==p)});document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p==p)});window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+$("go").onclick=function(){var n=$("nombre").value.trim().replace(/\s+/g," ");
+ if(n.split(" ").length<3){$("err").textContent="Escribe tu nombre completo: al menos apellido paterno, apellido materno y nombre(s).";return}
+ nombre=n;$("inicio").hidden=true;$("app").hidden=false;$("hola").textContent="Alumno(a): "+nombre;draw()};
+function draw(){var h="";Q.forEach(function(q,i){h+='<div class="q" id="q'+i+'"><p><b>'+(i+1)+'.</b> '+q.t+'</p>';q.o.forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'">'+o+'</label>'});h+='<div class="fb-box"></div></div>'});$("qs").innerHTML=h;$("res").innerHTML="";$("calif").hidden=false;$("err2").textContent=""}
+$("calif").onclick=function(){var ans=[],i;
+ for(i=0;i<Q.length;i++){var s=document.querySelector('input[name="r'+i+'"]:checked');if(!s){$("err2").textContent="Falta responder la pregunta "+(i+1)+".";$("q"+i).scrollIntoView({block:"center"});return}ans.push(+s.value)}
+ $("err2").textContent="";var ok=0,cat={};
+ Q.forEach(function(q,i){var r=ans[i]==q.a;if(r)ok++;cat[q.c]=cat[q.c]||{b:0,t:0,s:q.s};cat[q.c].t++;if(r)cat[q.c].b++;
+  var box=document.querySelector("#q"+i+" .fb-box");
+  box.innerHTML='<div class="fb '+(r?"ok":"no")+'"><b>'+(r?"Correcto":"Por revisar")+'</b>'+(r?"":"La respuesta correcta es: “"+q.o[q.a]+"”. ")+q.e+'</div>';
+  document.querySelectorAll('input[name="r'+i+'"]').forEach(function(x){x.disabled=true})});
+ var g=(ok/Q.length*10),gt=g.toFixed(1).replace(/\.0$/,""),msg,lvl;
+ if(g>=9){lvl="Dominio sólido";msg="Distingues bien los tipos de empatía y sus mecanismos. Siguiente paso: lleva estos conceptos a situaciones reales de tu carrera, como el trabajo en equipo o la atención a clientes, y analiza cuándo la regulación emocional marca la diferencia."}
+ else if(g>=7){lvl="Buen nivel";msg="Tienes claras las ideas centrales. Refuerza los temas marcados abajo para afinar las diferencias entre conceptos cercanos."}
+ else if(g>=5){lvl="En desarrollo";msg="Ya identificas algunas ideas, pero conviertes en sinónimos conceptos que son distintos. Relee la teoría, revisa la tabla de términos cercanos y vuelve a intentarlo."}
+ else{lvl="Necesitas repasar";msg="No te preocupes: es un tema con muchos términos parecidos. Lee la teoría con calma, estudia los casos de la pestaña Ejemplos y repite la evaluación."}
+ var h='<div class="card"><p class="ui mut">'+nombre+'</p><div class="score">'+gt+'<span style="font-size:1.2rem"> / 10</span></div><p class="ui"><b>'+lvl+'</b> · '+ok+' de '+Q.length+' aciertos</p><p>'+msg+'</p><h3>Resultado por tema</h3>';
+ for(var k in cat){var c=cat[k],p=Math.round(c.b/c.t*100);h+='<div class="ui"><div>'+k+': '+c.b+'/'+c.t+'</div><div class="bar"><i style="width:'+p+'%"></i></div>'+(p<100?'<p class="mut ui" style="margin:-6px 0 10px">Sugerencia: repasa la pestaña <a href="#" data-go="'+c.s+'">'+(c.s=="eje"?"Ejemplos":"Teoría")+'</a>.</p>':"")+'</div>'}
+ h+='<button class="sec" id="rep">Intentar de nuevo</button> <button class="sec" onclick="window.print()">Imprimir resultado</button></div>';
+ $("res").innerHTML=h;$("calif").hidden=true;
+ $("rep").onclick=function(){draw();window.scrollTo(0,0)};
+ document.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.go)}});
+ $("res").scrollIntoView({behavior:"smooth"})};
+</script>
+</body>
+</html>
